@@ -11,6 +11,7 @@ FragTrap();
     
     FragTrap(std::string const & name);
 
+    void    attack(const std::string& target);
     void highFivesGuys();
 };
 #endif

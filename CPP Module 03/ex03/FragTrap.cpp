@@ -35,6 +35,20 @@ FragTrap::FragTrap(std::string const & name) : ClapTrap(name) {
     std::cout << "FragTrap constructor for " << _name << " called" << std::endl;
 }
 
+void FragTrap::attack(const std::string& target) {
+    if (_hitPoints == 0) {
+        std::cout << "FragTrap " << _name << " cannot attack, it is already down!" << std::endl;
+        return;
+    }
+    if (_energyPoints == 0) {
+        std::cout << "FragTrap " << _name << " is out of energy and cannot attack!" << std::endl;
+        return;
+    }
+    --_energyPoints;
+    std::cout << "FragTrap " << _name << " attacks " << target
+              << ", causing " << _attackDamage << " points of damage!" << std::endl;
+}
+
 void FragTrap::highFivesGuys() {
     std::cout << "FragTrap " << _name << " is requesting a high five!" << std::endl;
 }   
